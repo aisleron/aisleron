@@ -1,0 +1,8 @@
+Yenilikler
+* Catima aracılığıyla sadakat kartı aramaları için destek eklendi - Loyalty Card Cüzdan.
+* Rus dili desteğini tanıtın.
+* Güncelleme hedefi SDK to Android 15 (API seviyesi 35) geliştirilmiş uyumluluk için.
+
+Bug Fixes
+* Alt liste öğenin çekbox'ının yüzen aksiyon düğmesi (FAB) tarafından gizlenmiş olduğu bir sorunu çözdü.
+* Android 15'de açılmadan .sqlite yedekleme dosyalarını önlemek için bir problem.

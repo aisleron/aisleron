@@ -1,0 +1,12 @@
+Geliştirilmişlar:
+* Ekle /edit sırasında ürün aisles yönetin.
+* Dekimal miktarlar ve Önlem Birimleri için destek.
+* Ürün listelerinde Multi-select yeteneği.
+* Per-product takip modu seçenekleri.
+* Ürün sayfalarından çıkarken hızlı tasarruf edin.
+* Bulgar çevirileri eklendi.
+
+Bug Fixes:
+* Geliştirilmiş aisle yeniden sipariş mantığı.
+* Clear arama filtreleri, navigating listeleri olduğunda.
+* Sayı girişine basıldığında sabit potansiyel kaza.

@@ -1,0 +1,5 @@
+Geliştirilmişlar:
+* senkronize özelliği için veri modelini hazırlayın.
+
+Bug Fixes:
+* Ürün Qty büyük font boyutları kullanırken üstte dolanır.
