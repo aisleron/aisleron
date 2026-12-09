@@ -24,6 +24,7 @@ import com.aisleron.domain.location.Location
 import com.aisleron.domain.location.LocationRepository
 import com.aisleron.domain.location.LocationType
 import com.aisleron.domain.note.usecase.GetNotesUseCase
+import com.aisleron.domain.shoppinglist.ProductSearchQuery
 import com.aisleron.domain.shoppinglist.ShoppingListFilter
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -69,17 +70,18 @@ class GetShoppingListUseCaseImpl(
     ): Flow<List<Location>> {
         if (locations.isEmpty()) return flowOf(emptyList())
 
-        val productNameQuery = filter.productNameQuery.trim()
+        val searchQuery = ProductSearchQuery(filter.productNameQuery)
+        val isSearching = !searchQuery.isBlank
 
         // 1. Filter Aisle/Products for every location
         val processedLocations = locations.map { location ->
             val productFilter =
-                resolveProductFilter(productNameQuery, filter.productFilter)
+                resolveProductFilter(isSearching, filter.productFilter)
 
             val filteredAisles = location.aisles.map { aisle ->
                 aisle.copy(
                     products = aisle.products.filter {
-                        isValidAisleProduct(it, productFilter, productNameQuery)
+                        isValidAisleProduct(it, productFilter, searchQuery)
                     }.sortedWith(compareBy<AisleProduct> { it.rank }
                         .thenBy(String.CASE_INSENSITIVE_ORDER) { it.product.name }
                     )
@@ -88,7 +90,7 @@ class GetShoppingListUseCaseImpl(
                 isValidAisle(
                     it,
                     location.showDefaultAisle,
-                    productNameQuery,
+                    isSearching,
                     filter.showEmptyAisles,
                     viewByAisle
                 )
@@ -122,8 +124,8 @@ class GetShoppingListUseCaseImpl(
     }
 
     private fun resolveProductFilter(
-        productNameQuery: String, productFilter: FilterType
-    ): FilterType = if (productNameQuery.isNotBlank())
+        isSearching: Boolean, productFilter: FilterType
+    ): FilterType = if (isSearching)
         FilterType.ALL
     else
         productFilter
@@ -137,19 +139,19 @@ class GetShoppingListUseCaseImpl(
     private fun isValidAisle(
         aisle: Aisle,
         showDefaultAisle: Boolean,
-        productNameQuery: String,
+        isSearching: Boolean,
         showEmptyAisles: Boolean,
         viewByAisle: Boolean
     ): Boolean {
         val hasValidProducts = aisle.products.isNotEmpty()
 
-        val showDefault = (showDefaultAisle || productNameQuery.isNotBlank()) && viewByAisle
+        val showDefault = (showDefaultAisle || isSearching) && viewByAisle
 
         return (showDefault || !aisle.isDefault) && (hasValidProducts || showEmptyAisles)
     }
 
     private fun isValidAisleProduct(
-        aisleProduct: AisleProduct, productFilter: FilterType, productNameQuery: String
+        aisleProduct: AisleProduct, productFilter: FilterType, searchQuery: ProductSearchQuery
     ): Boolean {
         val matchesFilter = when (productFilter) {
             FilterType.IN_STOCK -> aisleProduct.product.inStock
@@ -157,7 +159,7 @@ class GetShoppingListUseCaseImpl(
             FilterType.ALL -> true
         }
 
-        val matchesQuery = aisleProduct.product.name.contains(productNameQuery, ignoreCase = true)
+        val matchesQuery = searchQuery.matches(aisleProduct.product.name)
 
         return matchesFilter && matchesQuery
     }
