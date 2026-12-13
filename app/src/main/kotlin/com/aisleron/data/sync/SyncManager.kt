@@ -71,6 +71,7 @@ class SyncManager(
 
             val failedReason = when (throwable) {
                 is AisleronException.NoSubscriptionException -> SyncStatusPreference.NOT_SUBSCRIBED
+                is AisleronException.NotAuthenticatedException -> SyncStatusPreference.NOT_AUTHENTICATED
                 else -> {
                     syncPreferencesRepository.setLastFailedReason(failedMessage)
                     SyncStatusPreference.FAILURE

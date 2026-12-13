@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -33,6 +34,7 @@ import com.aisleron.di.useCaseModule
 import com.aisleron.di.viewModelTestModule
 import com.aisleron.domain.base.AisleronException
 import com.aisleron.domain.preferences.SyncServicePreference
+import com.aisleron.domain.preferences.syncpreferences.SyncPreferencesRepository
 import com.aisleron.domain.sync.SyncSessionManager
 import com.aisleron.testdata.data.sync.SyncSessionManagerTestImpl
 import com.aisleron.ui.AisleronExceptionMap
@@ -91,15 +93,35 @@ class SignInScreenTest : ComposeScreenTest() {
     }
 
     @Test
+    fun signIn_OnSignInWithGitHubSuccess_InvokeOnSignInSuccess() = runKoinComposeUiTest {
+        val gitHubButtonText = getString(R.string.sign_in_with_github)
+        var onSuccessCalled = false
+        val onSignInSuccess = { onSuccessCalled = true }
+        val syncPreferencesRepository = get<SyncPreferencesRepository>()
+
+        syncPreferencesRepository.setSyncService(SyncServicePreference.DEFAULT_SERVICE)
+        setContent {
+            SignInScreen(onSignInSuccess = onSignInSuccess)
+        }
+
+        onNodeWithText(gitHubButtonText).performClick()
+        waitForIdle()
+
+        assertTrue(onSuccessCalled)
+    }
+
+    @Test
     fun signInContent_InitialState_DisplaysConnectingUrlAndFields() = runComposeUiTest {
         val testUrl = "https://sync.aisleron.com"
         val connectingToText = getString(R.string.sync_service_connecting_to)
         val emailLabel = getString(R.string.email)
         val signInButtonText = getString(R.string.sign_in)
+        val gitHubButtonText = getString(R.string.sign_in_with_github)
 
         setContent {
             SignInScreenContent(
                 onSignInWithEmail = { _, _ -> },
+                onSignInWithGithub = {},
                 syncServicePreference = SyncServicePreference.CUSTOM_SERVICE,
                 syncServiceUrl = testUrl,
                 snackbarHostState = null,
@@ -111,6 +133,7 @@ class SignInScreenTest : ComposeScreenTest() {
         onNodeWithText(testUrl).assertIsDisplayed()
         onNodeWithText(emailLabel).assertIsDisplayed()
         onNodeWithText(signInButtonText).assertIsDisplayed()
+        onNodeWithText(gitHubButtonText).assertIsNotDisplayed()
     }
 
     @Test
@@ -118,6 +141,7 @@ class SignInScreenTest : ComposeScreenTest() {
         setContent {
             SignInScreenContent(
                 onSignInWithEmail = { _, _ -> },
+                onSignInWithGithub = {},
                 syncServicePreference = SyncServicePreference.CUSTOM_SERVICE,
                 syncServiceUrl = "https://sync.aisleron.com",
                 snackbarHostState = null,
@@ -147,6 +171,7 @@ class SignInScreenTest : ComposeScreenTest() {
                     actualEmail = email
                     actualPassword = password
                 },
+                onSignInWithGithub = {},
                 syncServicePreference = SyncServicePreference.CUSTOM_SERVICE,
                 syncServiceUrl = "https://sync.aisleron.com",
                 snackbarHostState = null,
@@ -169,11 +194,13 @@ class SignInScreenTest : ComposeScreenTest() {
         val connectingToText = getString(R.string.sync_service_connecting_to)
         val emailLabel = getString(R.string.email)
         val signInButtonText = getString(R.string.sign_in)
+        val gitHubButtonText = getString(R.string.sign_in_with_github)
         val expectedConnectedTo = getString(R.string.sync_service_default)
 
         setContent {
             SignInScreenContent(
                 onSignInWithEmail = { _, _ -> },
+                onSignInWithGithub = {},
                 syncServicePreference = SyncServicePreference.DEFAULT_SERVICE,
                 syncServiceUrl = testUrl,
                 snackbarHostState = null,
@@ -185,5 +212,28 @@ class SignInScreenTest : ComposeScreenTest() {
         onNodeWithText(expectedConnectedTo).assertIsDisplayed()
         onNodeWithText(emailLabel).assertIsDisplayed()
         onNodeWithText(signInButtonText).assertIsDisplayed()
+        onNodeWithText(gitHubButtonText).assertIsDisplayed()
     }
+
+    @Test
+    fun signInContent_SignInWithGitHubPressed_InvokesSignInWithGitHubCallback() = runComposeUiTest {
+        val gitHubButtonText = getString(R.string.sign_in_with_github)
+        var gitHubSignIn = false
+
+        setContent {
+            SignInScreenContent(
+                onSignInWithEmail = { _, _ -> },
+                onSignInWithGithub = { gitHubSignIn = true },
+                syncServicePreference = SyncServicePreference.DEFAULT_SERVICE,
+                syncServiceUrl = "https://sync.aisleron.com",
+                snackbarHostState = null,
+                isLoading = false
+            )
+        }
+
+        onNodeWithText(gitHubButtonText).performClick()
+
+        assertTrue(gitHubSignIn)
+    }
+
 }

@@ -178,6 +178,22 @@ class SyncManagerTest : KoinTest {
     }
 
     @Test
+    fun syncAll_OnNotAuthenticated_ReturnsNotAuthenticatedFailure() = runTest {
+        val expectedRemoteLastSyncedAt = 1700000000L
+        syncPreferencesRepository.setRemoteLastSyncedAt(expectedRemoteLastSyncedAt)
+        api.failWith(AisleronException.NotAuthenticatedException())
+
+        val result = syncManager.syncAll()
+
+        assertTrue(result.isFailure)
+        assertIs<AisleronException>(result.exceptionOrNull())
+
+        val prefs = syncPreferencesRepository.getSyncPreferences()
+        assertEquals(SyncStatusPreference.NOT_AUTHENTICATED, prefs.lastSyncStatus)
+        assertEquals(expectedRemoteLastSyncedAt, prefs.remoteLastSyncedAt)
+    }
+
+    @Test
     fun syncAll_OnPull_UpdatesRemoteEntityLastUpdatedIso() = runTest {
         syncPreferencesRepository.setRemoteLastSyncedAt(100L)
         val initialIso = syncPreferencesRepository.getRemoteEntityLastUpdatedIso("notes")

@@ -95,6 +95,10 @@ fun SignInScreen(
             )
         },
 
+        onSignInWithGithub = {
+            viewModel.signInWithGithub()
+        },
+
         syncServicePreference = viewModel.syncServicePreference,
         syncServiceUrl = viewModel.syncServiceUrl,
         snackbarHostState = snackbarHostState,
@@ -106,6 +110,7 @@ fun SignInScreen(
 @Composable
 fun SignInScreenContent(
     onSignInWithEmail: (email: String, password: String) -> Unit,
+    onSignInWithGithub: () -> Unit,
     syncServicePreference: SyncServicePreference,
     syncServiceUrl: String,
     snackbarHostState: SnackbarHostState?,
@@ -184,7 +189,18 @@ fun SignInScreenContent(
                 Text(stringResource(R.string.sign_in))
             }
 
-            // TODO : Add Sign up button / link
+            if (syncServicePreference == SyncServicePreference.DEFAULT_SERVICE) {
+                // TODO : Add Sign up button / link
+
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onSignInWithGithub()
+                    }
+                ) {
+                    Text(stringResource(R.string.sign_in_with_github))
+                }
+            }
         }
     }
 
@@ -204,6 +220,7 @@ fun SignInScreenContentPreview() {
     AisleronTheme {
         SignInScreenContent(
             onSignInWithEmail = { _, _ -> },
+            onSignInWithGithub = {},
             syncServicePreference = SyncServicePreference.CUSTOM_SERVICE,
             syncServiceUrl = "https://aisleron.syncservice.com",
             snackbarHostState = null,

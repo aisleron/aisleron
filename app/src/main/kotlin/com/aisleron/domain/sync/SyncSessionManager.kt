@@ -25,4 +25,5 @@ interface SyncSessionManager {
     suspend fun signInWithGithub(): Result<Unit>
     suspend fun signOut(): Result<Unit>
     fun refreshStatus()
+    suspend fun handleAuthRedirect(platformPayload: Any): Result<Unit>
 }

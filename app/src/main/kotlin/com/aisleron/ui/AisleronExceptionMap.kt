@@ -48,6 +48,8 @@ class AisleronExceptionMap {
             ExceptionCode.AUTH_EXCEPTION -> R.string.auth_exception
             ExceptionCode.NETWORK_EXCEPTION -> R.string.network_exception
             ExceptionCode.NO_SUBSCRIPTION_EXCEPTION -> R.string.no_subscription_exception
+            ExceptionCode.AUTH_REDIRECT_EXCEPTION -> R.string.auth_redirect_exception
+            ExceptionCode.NOT_AUTHENTICATED_EXCEPTION -> R.string.not_authenticated_exception
         }
     }
 }

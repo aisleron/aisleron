@@ -148,7 +148,9 @@ val viewModelModule = module {
     viewModel {
         MainViewModel(
             scheduleAdhocSyncUseCase = get(),
-            schedulePeriodicSyncUseCase = get()
+            schedulePeriodicSyncUseCase = get(),
+            handleAuthRedirectUseCase = get(),
+            logger = get()
         )
     }
 }

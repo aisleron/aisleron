@@ -130,6 +130,7 @@ import com.aisleron.domain.sampledata.usecase.CreateSampleDataUseCaseImpl
 import com.aisleron.domain.shoppinglist.usecase.GetShoppingListUseCase
 import com.aisleron.domain.shoppinglist.usecase.GetShoppingListUseCaseImpl
 import com.aisleron.domain.sync.usecase.GetSessionStatusUseCase
+import com.aisleron.domain.sync.usecase.HandleAuthRedirectUseCase
 import com.aisleron.domain.sync.usecase.RefreshSessionStatusUseCase
 import com.aisleron.domain.sync.usecase.ScheduleAdhocSyncUseCase
 import com.aisleron.domain.sync.usecase.ScheduleForceSyncUseCase
@@ -470,6 +471,7 @@ val useCaseModule = module {
 
     factory<SignInWithEmailUseCase> { SignInWithEmailUseCase(sessionManager = get()) }
     factory<SignInWithGithubUseCase> { SignInWithGithubUseCase(sessionManager = get()) }
+    factory<HandleAuthRedirectUseCase> { HandleAuthRedirectUseCase(sessionManager = get()) }
     factory<SignOutUseCase> { SignOutUseCase(sessionManager = get()) }
     factory<GetSessionStatusUseCase> { GetSessionStatusUseCase(sessionManager = get()) }
     factory<RefreshSessionStatusUseCase> { RefreshSessionStatusUseCase(sessionManager = get()) }

@@ -43,6 +43,9 @@ class SupabaseAuthDelegateTestImpl : SupabaseAuthDelegate {
     private var _signOutCallCount: Int = 0
     val signOutCallCount: Int get() = _signOutCallCount
 
+    private var _platformPayload: Any? = null
+    val platformPayload: Any? get() = _platformPayload
+
     override suspend fun signInWithEmail(
         client: SupabaseClient, email: String, password: String
     ) {
@@ -71,6 +74,12 @@ class SupabaseAuthDelegateTestImpl : SupabaseAuthDelegate {
         _failWithException?.let { throw it }
 
         delay(_awaitInitializationDelay)
+    }
+
+    override suspend fun handleAuthRedirect(client: SupabaseClient, platformPayload: Any) {
+        _failWithException?.let { throw it }
+
+        _platformPayload = platformPayload
     }
 
     fun failWith(throwable: Throwable?) {

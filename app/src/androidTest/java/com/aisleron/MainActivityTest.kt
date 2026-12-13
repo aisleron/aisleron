@@ -67,11 +67,14 @@ import com.aisleron.domain.FilterType
 import com.aisleron.domain.location.LocationRepository
 import com.aisleron.domain.location.LocationType
 import com.aisleron.domain.sampledata.usecase.CreateSampleDataUseCase
+import com.aisleron.domain.sync.SyncSessionManager
+import com.aisleron.testdata.data.sync.SyncSessionManagerTestImpl
 import com.aisleron.ui.ApplicationTitleUpdateListener
 import com.aisleron.ui.ApplicationTitleUpdateListenerImpl
 import com.aisleron.ui.bundles.Bundler
 import com.aisleron.ui.navigation.MainNavigator
 import com.aisleron.ui.navigation.MainNavigatorImpl
+import com.aisleron.ui.navigation.MainNavigatorTestImpl
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.hamcrest.Matchers.allOf
@@ -83,6 +86,7 @@ import org.koin.test.get
 import org.koin.test.mock.declare
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class MainActivityTest : KoinTest {
@@ -607,5 +611,63 @@ class MainActivityTest : KoinTest {
         openNavigationDrawer()
         onView(withId(homeListId))
             .perform(click())
+    }
+
+    @Test
+    fun onCreate_HasAuthCallbackDeeplink_HandleCallback() {
+        sharedPreferencesInitializer.setIsInitialized(true)
+        sharedPreferencesInitializer.setLastUpdateCode(BuildConfig.VERSION_CODE)
+        sharedPreferencesInitializer.setLastUpdateName(BuildConfig.VERSION_NAME)
+
+        val context = getInstrumentation().targetContext
+        val deepLinkUri = Uri.parse("com.aisleron://auth-callback?code=test_code")
+        val launchIntent = Intent(context, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            data = deepLinkUri
+        }
+
+        ActivityScenario.launch<MainActivity>(launchIntent).use { scenario ->
+            scenario.onActivity {
+                val sessionManager = get<SyncSessionManager>() as SyncSessionManagerTestImpl
+                val actualIntent = sessionManager.platformPayload as? Intent
+                assertEquals(Intent.ACTION_VIEW, actualIntent?.action)
+                assertEquals(deepLinkUri, actualIntent?.data)
+
+                val navigator = get<MainNavigator>() as MainNavigatorTestImpl
+                assertEquals(
+                    MainNavigatorTestImpl.TestDestination.AccountPreferencesDestination,
+                    navigator.destination
+                )
+            }
+        }
+    }
+
+    @Test
+    fun onCreate_IntentIsLaunchedFromHistory_SkipCallback() {
+        sharedPreferencesInitializer.setIsInitialized(true)
+        sharedPreferencesInitializer.setLastUpdateCode(BuildConfig.VERSION_CODE)
+        sharedPreferencesInitializer.setLastUpdateName(BuildConfig.VERSION_NAME)
+
+        val context = getInstrumentation().targetContext
+        val deepLinkUri = Uri.parse("com.aisleron://auth-callback?code=test_code")
+        val launchIntent = Intent(context, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            data = deepLinkUri
+            flags = Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY
+        }
+
+        ActivityScenario.launch<MainActivity>(launchIntent).use { scenario ->
+            scenario.onActivity {
+                val sessionManager = get<SyncSessionManager>() as SyncSessionManagerTestImpl
+                val actualIntent = sessionManager.platformPayload as? Intent
+                assertNull(actualIntent)
+
+                val navigator = get<MainNavigator>() as MainNavigatorTestImpl
+                assertNotEquals(
+                    MainNavigatorTestImpl.TestDestination.AccountPreferencesDestination,
+                    navigator.destination
+                )
+            }
+        }
     }
 }

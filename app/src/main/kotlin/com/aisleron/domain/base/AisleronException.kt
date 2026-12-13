@@ -90,6 +90,9 @@ sealed class AisleronException(
     class NoSubscriptionException(message: String? = null, cause: Throwable? = null) :
         AisleronException(ExceptionCode.NO_SUBSCRIPTION_EXCEPTION, message, cause)
 
+    class NotAuthenticatedException(message: String? = null, cause: Throwable? = null) :
+        AisleronException(ExceptionCode.NOT_AUTHENTICATED_EXCEPTION, message, cause)
+
     enum class ExceptionCode {
         GENERIC_EXCEPTION,
         DELETE_DEFAULT_AISLE_EXCEPTION,
@@ -115,7 +118,9 @@ sealed class AisleronException(
         UNCONFIRMED_EMAIL_EXCEPTION,
         AUTH_EXCEPTION,
         NETWORK_EXCEPTION,
-        NO_SUBSCRIPTION_EXCEPTION
+        NO_SUBSCRIPTION_EXCEPTION,
+        AUTH_REDIRECT_EXCEPTION,
+        NOT_AUTHENTICATED_EXCEPTION
     }
 }
 

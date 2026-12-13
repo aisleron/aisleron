@@ -20,41 +20,50 @@ package com.aisleron.testdata.data.log
 import com.aisleron.domain.log.Logger
 
 class LoggerTestImpl : Logger {
-    private var dParameters = LogParameters()
-    private var eParameters = LogParameters()
-    private var wParameters = LogParameters()
-
-    fun getDParameters(): LogParameters = dParameters
-
-    fun getEParameters(): LogParameters = eParameters
-
-    fun getWParameters(): LogParameters = wParameters
+    private var _logEntries = mutableListOf<LogEntry>()
+    val logEntries: List<LogEntry> get() = _logEntries
 
 
     override fun d(tag: String, message: String) {
-        dParameters = LogParameters(
-            tag = tag,
-            message = message
+        _logEntries.add(
+            LogEntry(
+                logType = LogType.DEBUG,
+                tag = tag,
+                message = message
+            )
         )
     }
 
     override fun e(tag: String, message: String, throwable: Throwable?) {
-        eParameters = LogParameters(
-            tag = tag,
-            message = message,
-            throwable = throwable
+        _logEntries.add(
+            LogEntry(
+                logType = LogType.ERROR,
+                tag = tag,
+                message = message,
+                throwable = throwable
+            )
         )
     }
 
     override fun w(tag: String, message: String, throwable: Throwable?) {
-        wParameters = LogParameters(
-            tag = tag,
-            message = message,
-            throwable = throwable
+        _logEntries.add(
+            LogEntry(
+                logType = LogType.WARN,
+                tag = tag,
+                message = message,
+                throwable = throwable
+            )
         )
     }
 
-    data class LogParameters(
+    enum class LogType {
+        ERROR,
+        DEBUG,
+        WARN
+    }
+
+    data class LogEntry(
+        val logType: LogType,
         val tag: String = "",
         val message: String = "",
         val throwable: Throwable? = null

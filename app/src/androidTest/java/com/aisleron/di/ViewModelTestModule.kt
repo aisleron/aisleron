@@ -166,6 +166,8 @@ val viewModelTestModule = module {
         MainViewModel(
             scheduleAdhocSyncUseCase = get(),
             schedulePeriodicSyncUseCase = get(),
+            handleAuthRedirectUseCase = get(),
+            logger = get(),
             coroutineScopeProvider = TestScope(UnconfinedTestDispatcher())
         )
     }

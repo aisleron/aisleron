@@ -32,6 +32,7 @@ import io.github.jan.supabase.exceptions.HttpRequestException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -119,6 +120,12 @@ class SupabaseSessionManagerImpl(
             TAG, "Auth initialization timed out after $timeout. Returning client as-is."
         )
 
+        val status = authDelegate.getSessionStatusFlow(client).first()
+
+        if (status is SessionStatus.NotAuthenticated) {
+            throw AisleronException.NotAuthenticatedException()
+        }
+
         return client
     }
 
@@ -197,6 +204,9 @@ class SupabaseSessionManagerImpl(
                 cause = throwable
             )
         }
+
+    override suspend fun handleAuthRedirect(platformPayload: Any): Result<Unit> =
+        signInWith { client -> authDelegate.handleAuthRedirect(client, platformPayload) }
 
     companion object {
         const val TAG = "SupabaseSessionManager"

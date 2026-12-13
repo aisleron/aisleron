@@ -17,6 +17,7 @@
 
 package com.aisleron.data.sync
 
+import android.content.Intent
 import com.aisleron.domain.base.AisleronException
 import com.aisleron.domain.base.exceptionCode
 import com.aisleron.domain.sync.SyncSessionStatus
@@ -46,6 +47,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertInstanceOf
+import org.junit.jupiter.api.assertThrows
 import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -154,9 +156,9 @@ class SupabaseSessionManagerImplTest {
 
         assertNotNull(client2)
 
-        val logParameters = logger.getEParameters()
-        assertEquals("SupabaseSessionManager", logParameters.tag)
-        assertInstanceOf<RuntimeException>(logParameters.throwable)
+        val logEntry = logger.logEntries.first { it.logType == LoggerTestImpl.LogType.ERROR }
+        assertEquals("SupabaseSessionManager", logEntry.tag)
+        assertInstanceOf<RuntimeException>(logEntry.throwable)
     }
 
     private fun getMockClient(
@@ -476,7 +478,10 @@ class SupabaseSessionManagerImplTest {
         val client = sessionManager.getConnectedClientOrNull(500.milliseconds)
 
         assertNotNull(client)
-        assertNotEquals("", logger.getWParameters().message)
+
+        val logEntry = logger.logEntries.first { it.logType == LoggerTestImpl.LogType.WARN }
+        assertEquals(LoggerTestImpl.LogType.WARN, logEntry.logType)
+        assertNotEquals("", logEntry.message)
     }
 
     @Test
@@ -489,5 +494,31 @@ class SupabaseSessionManagerImplTest {
         val client = sessionManager.getConnectedClientOrNull()
 
         assertNull(client)
+    }
+
+    @Test
+    fun getConnectedClientOrNull_NotAuthenticated_ThrowException() = runTest {
+        val serviceUrl = "https://example.supabase.co"
+        val serviceKey = "some-valid-key"
+        initMocks(serviceUrl, serviceKey)
+
+        authDelegate.setSessionStatus(SessionStatus.NotAuthenticated())
+
+        assertThrows<AisleronException.NotAuthenticatedException> {
+            sessionManager.getConnectedClientOrNull()
+        }
+    }
+
+    @Test
+    fun handleAuthRedirect_IntentHandled() = runTest {
+        val serviceUrl = "https://example.supabase.co"
+        val serviceKey = "some-valid-key"
+        initMocks(serviceUrl, serviceKey)
+
+        val payload = Intent()
+        sessionManager.handleAuthRedirect(payload)
+
+        val handledPayload = authDelegate.platformPayload as Intent
+        assertEquals(payload, handledPayload)
     }
 }

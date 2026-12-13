@@ -118,6 +118,8 @@
     <string name="auth_exception">ERROR: Authentication failed</string>
     <string name="network_exception">ERROR: Unable to connect to sync service</string>
     <string name="no_subscription_exception">ERROR: No active subscription</string>
+    <string name="auth_redirect_exception">ERROR: Failed auth redirect</string>
+    <string name="not_authenticated_exception">ERROR: Not authenticated</string>
 
     <!-- About Preferences -->
     <string name="about_support_header">Support</string>
@@ -283,6 +285,7 @@
     <string name="sync_service">Sync service</string>
     <string name="sync_service_title">Sync Service</string>
     <string name="sign_in">Sign in</string>
+    <string name="sign_in_with_github">Sign in with GitHub</string>
     <string name="sign_in_title">Sign In</string>
     <string name="sign_out">Sign out</string>
     <string name="sync_session_not_configured">Sync service not configured</string>

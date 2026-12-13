@@ -42,8 +42,9 @@ data class AppMetadata(
                 val parts = accessToken.split(".")
                 if (parts.size < 2) return AppMetadata(isSubscribed = false)
 
-                val bytes =
-                    Base64.withPadding(Base64.PaddingOption.ABSENT_OPTIONAL).decode(parts[1])
+                val bytes = Base64.UrlSafe
+                    .withPadding(Base64.PaddingOption.ABSENT_OPTIONAL)
+                    .decode(parts[1])
 
                 val decoded = json.decodeFromString<JwtPayload>(bytes.decodeToString())
                 decoded.appMetadata ?: AppMetadata(isSubscribed = false)

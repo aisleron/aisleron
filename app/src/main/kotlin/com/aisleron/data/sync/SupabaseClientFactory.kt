@@ -30,7 +30,11 @@ interface SupabaseClientFactory {
 class SupabaseClientFactoryImpl : SupabaseClientFactory {
     override fun create(url: String, key: String): SupabaseClient {
         return createSupabaseClient(url, key) {
-            install(Auth)
+            install(Auth) {
+                scheme = "com.aisleron"
+                host = "auth-callback"
+            }
+
             install(Postgrest)
         }
     }

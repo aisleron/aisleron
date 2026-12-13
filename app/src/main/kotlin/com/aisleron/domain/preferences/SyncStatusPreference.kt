@@ -22,7 +22,8 @@ enum class SyncStatusPreference(override val value: String) : PreferenceEnum {
     SUCCESS("success"),
     RUNNING("running"),
     FAILURE("failure"),
-    NOT_SUBSCRIBED("not_subscribed");
+    NOT_SUBSCRIBED("not_subscribed"),
+    NOT_AUTHENTICATED("not_authenticated");
 
     companion object : PreferenceEnum.Factory<SyncStatusPreference> {
         override val defaultValue = NONE

@@ -70,6 +70,8 @@ class MainActivity : AisleronActivity() {
 
     val fabHandler: FabHandler by inject()
 
+    val navigator: MainNavigator by inject()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setupKoinFragmentFactory()
 
@@ -111,7 +113,6 @@ class MainActivity : AisleronActivity() {
 
         navController.setGraph(navGraph, shoppingListBundle)
 
-        val navigator: MainNavigator by inject()
         (navigator as? MainNavigatorImpl)?.attach(navController)
 
         // Passing each menu ID as a set of Ids because each
@@ -147,7 +148,32 @@ class MainActivity : AisleronActivity() {
             navigator.navigateToWelcome()
         }
 
+        if (savedInstanceState == null) {
+            handleDeepLink(intent)
+        }
+
         viewModel.onAppStart()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDeepLink(intent)
+    }
+
+    private fun handleDeepLink(currentIntent: Intent?) {
+        if (currentIntent == null) return
+        if ((currentIntent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
+
+        val data = currentIntent.data ?: return
+        if (data.scheme != "com.aisleron") return
+
+        when (data.host) {
+            "auth-callback" -> {
+                viewModel.handleAuthRedirect(currentIntent)
+                navigator.navigateToAccountPreferences()
+            }
+        }
     }
 
     private fun setDisplayPreferences() {

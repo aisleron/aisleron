@@ -38,6 +38,9 @@ class SyncSessionManagerTestImpl(initialStatus: SyncSessionStatus) : SyncSession
     private var _signedInProvider: SignedInProvider = SignedInProvider.NONE
     val signedInProvider: SignedInProvider get() = _signedInProvider
 
+    private var _platformPayload: Any? = null
+    val platformPayload: Any? get() = _platformPayload
+
     private var _failWithException: Exception? = null
 
     override suspend fun signInWithEmail(email: String, password: String): Result<Unit> {
@@ -71,6 +74,16 @@ class SyncSessionManagerTestImpl(initialStatus: SyncSessionStatus) : SyncSession
 
     override fun refreshStatus() {
         _sessionStatus.value = futureStatus
+    }
+
+    override suspend fun handleAuthRedirect(platformPayload: Any): Result<Unit> {
+        _failWithException?.let {
+            return runCatchingUnlessCancelled { throw it }
+        }
+
+        _platformPayload = platformPayload
+
+        return Result.success(Unit)
     }
 
     fun setFutureStatus(futureSyncSessionStatus: SyncSessionStatus) {

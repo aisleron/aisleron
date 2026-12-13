@@ -17,8 +17,10 @@
 
 package com.aisleron.data.sync
 
+import android.content.Intent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.handleDeeplinks
 import io.github.jan.supabase.auth.providers.Github
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.status.SessionStatus
@@ -30,6 +32,7 @@ interface SupabaseAuthDelegate {
     suspend fun signOut(client: SupabaseClient)
     fun getSessionStatusFlow(client: SupabaseClient): Flow<SessionStatus>
     suspend fun awaitInitialization(client: SupabaseClient)
+    suspend fun handleAuthRedirect(client: SupabaseClient, platformPayload: Any)
 }
 
 class SupabaseAuthDelegateImpl : SupabaseAuthDelegate {
@@ -53,5 +56,11 @@ class SupabaseAuthDelegateImpl : SupabaseAuthDelegate {
 
     override suspend fun awaitInitialization(client: SupabaseClient) {
         client.auth.awaitInitialization()
+    }
+
+    override suspend fun handleAuthRedirect(client: SupabaseClient, platformPayload: Any) {
+        (platformPayload as? Intent)?.let {
+            client.handleDeeplinks(it)
+        }
     }
 }

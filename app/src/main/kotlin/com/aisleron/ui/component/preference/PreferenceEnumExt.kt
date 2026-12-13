@@ -42,6 +42,7 @@ val PreferenceEnum.labelRes: Int
             SyncStatusPreference.RUNNING -> R.string.sync_status_running
             SyncStatusPreference.FAILURE -> R.string.sync_status_failed
             SyncStatusPreference.NOT_SUBSCRIBED -> R.string.sync_status_not_subscribed
+            SyncStatusPreference.NOT_AUTHENTICATED -> R.string.sync_session_not_authenticated
         }
 
         is PureBlackStyle -> when (this) {
