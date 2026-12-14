@@ -17,6 +17,7 @@
 
 package com.aisleron.di
 
+import com.aisleron.ConfigViewModel
 import com.aisleron.MainViewModel
 import com.aisleron.ui.about.AboutViewModel
 import com.aisleron.ui.account.AccountPreferencesViewModel
@@ -148,7 +149,12 @@ val viewModelModule = module {
     viewModel {
         MainViewModel(
             scheduleAdhocSyncUseCase = get(),
-            schedulePeriodicSyncUseCase = get(),
+            schedulePeriodicSyncUseCase = get()
+        )
+    }
+
+    viewModel {
+        ConfigViewModel(
             handleAuthRedirectUseCase = get(),
             logger = get()
         )

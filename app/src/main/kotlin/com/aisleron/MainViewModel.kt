@@ -17,11 +17,8 @@
 
 package com.aisleron
 
-import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aisleron.domain.log.Logger
-import com.aisleron.domain.sync.usecase.HandleAuthRedirectUseCase
 import com.aisleron.domain.sync.usecase.ScheduleAdhocSyncUseCase
 import com.aisleron.domain.sync.usecase.SchedulePeriodicSyncUseCase
 import kotlinx.coroutines.CoroutineScope
@@ -30,8 +27,6 @@ import kotlinx.coroutines.launch
 class MainViewModel(
     private val scheduleAdhocSyncUseCase: ScheduleAdhocSyncUseCase,
     private val schedulePeriodicSyncUseCase: SchedulePeriodicSyncUseCase,
-    private val handleAuthRedirectUseCase: HandleAuthRedirectUseCase,
-    private val logger: Logger,
     coroutineScopeProvider: CoroutineScope? = null
 ) : ViewModel() {
     private val coroutineScope = coroutineScopeProvider ?: this.viewModelScope
@@ -45,15 +40,6 @@ class MainViewModel(
     fun onAppResume() {
         coroutineScope.launch {
             scheduleAdhocSyncUseCase()
-        }
-    }
-
-    fun handleAuthRedirect(intent: Intent) {
-        coroutineScope.launch {
-            handleAuthRedirectUseCase(intent)
-                .onFailure { throwable ->
-                    logger.e(TAG, throwable.message.orEmpty(), throwable)
-                }
         }
     }
 

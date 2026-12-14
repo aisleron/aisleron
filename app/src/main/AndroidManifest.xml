@@ -37,10 +37,22 @@
         android:localeConfig="@xml/locale_config">
         <activity
             android:name=".ConfigActivity"
-            android:exported="false"
+            android:exported="true"
+            android:launchMode="singleTask"
             android:label="@string/title_activity_about"
             android:parentActivityName=".MainActivity"
-            android:theme="@style/Theme.Aisleron" />
+            android:theme="@style/Theme.Aisleron">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="com.aisleron"
+                    android:host="auth-callback" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -52,17 +64,6 @@
                 <action android:name="android.intent.action.SEARCH" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="com.aisleron"
-                    android:host="auth-callback" />
             </intent-filter>
 
             <meta-data

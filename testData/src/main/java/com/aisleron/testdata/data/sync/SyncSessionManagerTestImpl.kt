@@ -100,6 +100,10 @@ class SyncSessionManagerTestImpl(initialStatus: SyncSessionStatus) : SyncSession
         _signedInProvider = provider
     }
 
+    fun resetPlatformPayload() {
+        _platformPayload = null
+    }
+
     enum class SignedInProvider {
         NONE,
         EMAIL,

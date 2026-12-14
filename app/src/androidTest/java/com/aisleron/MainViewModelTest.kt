@@ -17,7 +17,6 @@
 
 package com.aisleron
 
-import android.content.Intent
 import com.aisleron.data.sync.SyncSchedulerTestImpl
 import com.aisleron.di.KoinTestRule
 import com.aisleron.di.generalTestModule
@@ -25,14 +24,10 @@ import com.aisleron.di.preferenceTestModule
 import com.aisleron.di.syncTestModule
 import com.aisleron.di.useCaseModule
 import com.aisleron.di.viewModelTestModule
-import com.aisleron.domain.log.Logger
 import com.aisleron.domain.preferences.SyncServicePreference
 import com.aisleron.domain.preferences.syncpreferences.SyncPreferencesRepository
 import com.aisleron.domain.sync.SyncScheduler
-import com.aisleron.domain.sync.SyncSessionManager
-import com.aisleron.testdata.data.log.LoggerTestImpl
 import com.aisleron.testdata.data.preferences.syncpreferences.SyncPreferencesRepositoryTestImpl
-import com.aisleron.testdata.data.sync.SyncSessionManagerTestImpl
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -68,9 +63,7 @@ class MainViewModelTest : KoinTest {
     fun constructor_NoCoroutineScopeProvided_MainViewModelReturned() {
         val vm = MainViewModel(
             scheduleAdhocSyncUseCase = get(),
-            schedulePeriodicSyncUseCase = get(),
-            handleAuthRedirectUseCase = get(),
-            logger = get()
+            schedulePeriodicSyncUseCase = get()
         )
 
         assertNotNull(vm)
@@ -90,34 +83,4 @@ class MainViewModelTest : KoinTest {
         val syncScheduler = get<SyncScheduler>() as SyncSchedulerTestImpl
         assertEquals(SyncSchedulerTestImpl.ScheduleType.ONE_OFF_ADHOC, syncScheduler.scheduleType)
     }
-
-    @Test
-    fun handleAuthRedirect_OnSuccess_HandlesAuthRedirect() {
-        val intent = Intent()
-
-        viewModel.handleAuthRedirect(intent)
-
-        val resultIntent = (get<SyncSessionManager>() as SyncSessionManagerTestImpl)
-            .platformPayload as? Intent
-
-        assertEquals(intent, resultIntent)
-    }
-
-    @Test
-    fun handleAuthRedirect_OnFailure_LogError() {
-        val errorMessage = "Auth Redirect Failure"
-        val syncSessionManager = get<SyncSessionManager>() as SyncSessionManagerTestImpl
-        syncSessionManager.failWith(Exception(errorMessage))
-
-        val intent = Intent()
-
-        viewModel.handleAuthRedirect(intent)
-
-        val logEntry = (get<Logger>() as LoggerTestImpl).logEntries
-            .first { it.logType == LoggerTestImpl.LogType.ERROR}
-
-        assertEquals(LoggerTestImpl.LogType.ERROR, logEntry.logType)
-        assertEquals(errorMessage, logEntry.throwable?.cause?.message)
-    }
-
 }

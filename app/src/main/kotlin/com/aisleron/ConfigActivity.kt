@@ -17,6 +17,7 @@
 
 package com.aisleron
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -30,9 +31,12 @@ import com.aisleron.ui.navigation.getDestinationExtra
 import com.aisleron.ui.settings.DisplayPreferences
 import com.aisleron.ui.theme.AisleronTheme
 import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class ConfigActivity : AppCompatActivity() {
     private val displayPreferences: DisplayPreferences by inject()
+
+    private val viewModel: ConfigViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
@@ -41,7 +45,13 @@ class ConfigActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
 
-        val destination = intent.getDestinationExtra(EXTRA_DESTINATION) ?: Destination.About
+        val isFreshAuthCallback = savedInstanceState == null && intent.isAuthCallback()
+
+        if (isFreshAuthCallback) {
+            handleDeepLink(intent)
+        }
+
+        val destination = resolveStartDestination(intent, isFreshAuthCallback)
 
         setContent {
             AisleronTheme(
@@ -54,5 +64,35 @@ class ConfigActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleDeepLink(intent)
+    }
+
+    private fun resolveStartDestination(
+        currentIntent: Intent?, isFreshAuthCallback: Boolean
+    ): Destination {
+        if (isFreshAuthCallback) {
+            return Destination.AccountPreferences
+        }
+
+        return currentIntent?.getDestinationExtra(EXTRA_DESTINATION) ?: Destination.About
+    }
+
+    private fun handleDeepLink(currentIntent: Intent?) {
+        if (currentIntent == null) return
+        if (currentIntent.isAuthCallback()) {
+            viewModel.handleAuthRedirect(currentIntent)
+        }
+    }
+
+    private fun Intent?.isAuthCallback(): Boolean {
+        if (this == null) return false
+        if (action != Intent.ACTION_VIEW) return false
+        if ((flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return false
+        val data = data ?: return false
+        return data.scheme == "com.aisleron" && data.host == "auth-callback"
     }
 }

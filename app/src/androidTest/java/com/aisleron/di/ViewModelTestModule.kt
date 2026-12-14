@@ -17,6 +17,7 @@
 
 package com.aisleron.di
 
+import com.aisleron.ConfigViewModel
 import com.aisleron.MainViewModel
 import com.aisleron.ui.about.AboutViewModel
 import com.aisleron.ui.account.AccountPreferencesViewModel
@@ -166,6 +167,12 @@ val viewModelTestModule = module {
         MainViewModel(
             scheduleAdhocSyncUseCase = get(),
             schedulePeriodicSyncUseCase = get(),
+            coroutineScopeProvider = TestScope(UnconfinedTestDispatcher())
+        )
+    }
+
+    viewModel {
+        ConfigViewModel(
             handleAuthRedirectUseCase = get(),
             logger = get(),
             coroutineScopeProvider = TestScope(UnconfinedTestDispatcher())
