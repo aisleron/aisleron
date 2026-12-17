@@ -1,0 +1,7 @@
+Geliştirilmişlar:
+* Alışveriş listesine girmek için bir 'Tüm Eşyalar' eklendi ( @SivanTechDev için teşekkürler).
+* Sayfa ve Jetpack Compose için ikincil aktivite.
+* Arapça ve Tamil çevirileri eklendi.
+
+Bug Fixes:
+* Portekiz'i dil seçimine ekledi.

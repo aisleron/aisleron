@@ -1,0 +1,5 @@
+Geliştirilmişlar:
+* Implemented Material 3 tasarım, Dynamic Colors ve Pure Black stilleri.
+* Ürün Listesini Küçük Ekran Cihazlarında Geliştirin.
+* İtalyan ve Afrikaca çevirileri eklendi.
+* Güncelleme çevirileri.

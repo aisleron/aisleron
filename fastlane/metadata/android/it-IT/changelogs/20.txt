@@ -1,6 +1,6 @@
 Miglioramenti:
-# Aggiunta la possibilità di visualizzare l'elenco dei prodotti raggruppati per posizione / negozio.
-* Aggiunto una sezione Contributo alla pagina Informazioni.
+* Aggiunta la possibilità di visualizzare l'elenco dei prodotti raggruppati per posizione / negozio.
+* Aggiunto una sezione di Contributo alla pagina Informazioni.
 * Aggiunto una voce di ricerca al menu pulsante azione galleggiante.
 * Populate Name on Add Product page con risultati di ricerca se disponibili.
 * Aggiunte traduzioni turche e bretone.

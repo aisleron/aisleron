@@ -1,0 +1,10 @@
+Geliştirilmişlar:
+* Bir ürün eklerken veya düzenleme yaparken aisles'i yönetme yeteneği eklendi.
+*Dimal değerleri takip etmek için miktarlara izin verin.
+* Ürün envanterine ölçüm ünitesi eklendi.
+* Ürün listesine birden fazla seçim yeteneği eklendi.
+* Ürün başına takip modu ayarlama seçeneği eklendi.
+* Ürün sayfasını terk ederken uyarılanmamış değişiklikler varsa çabuk tasarruf edin.
+
+Bug Fixes:
+* Sabit beklenmedik bir aisle reorder behavior when there are a lot of unranked aisles.

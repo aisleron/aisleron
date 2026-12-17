@@ -1,0 +1,2 @@
+* Ajuste o cabeçalho da gaveta de navegação para ser mais eficiente no espaço
+* Corrigir algumas inconsistências com a seleção/desmarcação de itens em listas

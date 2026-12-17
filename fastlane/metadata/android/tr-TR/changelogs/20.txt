@@ -1,0 +1,9 @@
+Geliştirilmişlar:
+* Ürün listesini lokasyon/shop tarafından görüntülemek için seçeneği eklendi.
+* Yaklaşık sayfaya bir Contribute bölümü eklendi.
+* Floating Action Düğme menüsüne bir Arama girişi eklendi.
+* Mevcut varsa arama sonuçları ile Ürün sayfasını ekleyin.
+* Türkçe ve Breton çevirileri eklendi.
+
+Bug Fixes:
+* Yeniden sipariş dükkanlarından sonra görüntülenen yanlış pined dükkanı düzeltin.
