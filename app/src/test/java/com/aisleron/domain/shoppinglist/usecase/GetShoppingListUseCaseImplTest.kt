@@ -38,6 +38,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
+import org.junit.jupiter.params.provider.ValueSource
 import java.util.stream.Stream
 
 class GetShoppingListUseCaseImplTest {
@@ -176,6 +177,30 @@ class GetShoppingListUseCaseImplTest {
         assertTrue(allReturnedProducts.all { it.product.name.contains(query, ignoreCase = true) })
 
         assertTrue(shoppingList.aisles.any { it.isDefault })
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["creme FRAICHE epaisse", "epaisse  creme fraiche"])
+    fun getShoppingList_ProductNameQueryDiffersInCaseAccentsOrWordOrder_MatchingProductReturned(
+        query: String
+    ) = runTest {
+        val location = getShop()
+        val productRepository = dm.getRepository<ProductRepository>()
+        val product = location.aisles.flatMap { it.products }.first().product
+            .copy(name = "Crème Fraîche Épaisse", inStock = false)
+
+        productRepository.update(product)
+
+        val shoppingListFilter = ShoppingListFilter(
+            productNameQuery = query,
+            showEmptyAisles = true,
+            productFilter = location.defaultFilter
+        )
+
+        val shoppingList = getShoppingListUseCase(location.id, shoppingListFilter).first()!!
+
+        val allReturnedProducts = shoppingList.aisles.flatMap { it.products }
+        assertEquals(listOf(product.id), allReturnedProducts.map { it.product.id })
     }
 
     @Test
