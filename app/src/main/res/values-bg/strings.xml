@@ -15,13 +15,13 @@
   ~ You should have received a copy of the GNU Affero General Public License
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
-    <string name="navigation_drawer_open">Отваряне на чекмеджето за навигация</string>
-    <string name="navigation_drawer_close">Затваряне на навигационния панел</string>
-    <string name="nav_header_subtitle">Летете през магазините!</string>
-    <string name="nav_header_desc">Заглавие за навигация</string>
+    <string name="navigation_drawer_open">Отваряне на навигационното меню</string>
+    <string name="navigation_drawer_close">Затваряне на навигационното меню</string>
+    <string name="nav_header_subtitle">Пазарувайте с лекота!</string>
+    <string name="nav_header_desc">Заглавна част на навигацията</string>
     <string name="action_search">Търсене</string>
-    <string name="menu_in_stock">Домашни стоки</string>
-    <string name="menu_needed">Необходимо</string>
+    <string name="menu_in_stock">Налични у дома</string>
+    <string name="menu_needed">За купуване</string>
     <string name="menu_all_items">Всички артикули</string>
     <string name="menu_settings">Настройки</string>
     <string name="menu_all_shops">Всички магазини</string>
@@ -30,7 +30,7 @@
     <string name="menu_all_lists">Всички списъци</string>
     <string name="home">Начало</string>
     <string name="display_options_header">Опции за показване</string>
-    <string name="show_on_lock_screen">Показване на заключен екран</string>
+    <string name="show_on_lock_screen">Показване на заключения екран</string>
     <string name="system_theme">Системна тема</string>
     <string name="light_theme">Светла тема</string>
     <string name="dark_theme">Тъмна тема</string>
@@ -38,7 +38,7 @@
     <string name="backup_restore_title">Архивиране/Възстановяване</string>
     <string name="backup_database">Архивиране на базата данни</string>
     <string name="restore_database">Възстановяване на базата данни</string>
-    <string name="backup_folder">Папка за архивиране</string>
+    <string name="backup_folder">Папка за архиви</string>
     <string name="last_backup">Последно архивиране:</string>
     <string name="last_restore">Последно възстановяване:</string>
     <string name="never">Никога</string>
@@ -51,16 +51,16 @@
     <string name="backup_folder_success">Зададена е папка за архивиране</string>
     <string name="keep_screen_on">Дръжте екрана включен</string>
     <string name="keep_screen_on_summary">Предотвратяване на изключването на екрана, докато преглеждате списък</string>
-    <string name="starting_list">Стартов списък</string>
+    <string name="starting_list">Начален списък</string>
     <string name="use_dynamic_color">Динамичен цвят</string>
     <string name="use_dynamic_color_summary">Използване на системни цветове, получени от текущия тапет</string>
     <string name="pure_black_default">Тема по подразбиране</string>
     <string name="pure_black_economy">Икономична</string>
     <string name="pure_black_business_class">Бизнес класа</string>
     <string name="pure_black_first_class">Първа класа</string>
-    <string name="pure_black_style">Чисто черен стил</string>
+    <string name="pure_black_style">Изцяло черен стил</string>
     <string name="language">Език</string>
-    <string name="system_default">Системно подразбиране</string>
+    <string name="system_default">По подразбиране (системно)</string>
     <string name="generic_error">ГРЕШКА: %1$s</string>
     <string name="delete_default_aisle_exception">ГРЕШКА: Стандартният коридор не може да бъде премахнат</string>
     <string name="duplicate_product_name_exception">ГРЕШКА: Името на продукта трябва да е уникално</string>
@@ -85,7 +85,7 @@
     <string name="auth_exception">ГРЕШКА: Удостоверяването се провали</string>
     <string name="network_exception">ГРЕШКА: Неуспешно свързване с услугата за синхронизация</string>
     <string name="about_support_header">Поддръжка</string>
-    <string name="about_legal_header">Лицензи и Политики</string>
+    <string name="about_legal_header">Лицензи и правила</string>
     <string name="about_support_version_title">История на версиите</string>
     <string name="about_support_report_issue_title">Докладване на проблем</string>
     <string name="about_support_sourcecode_title">Изходен код</string>
@@ -104,8 +104,8 @@
     <string name="welcome_app_title">Първи стъпки</string>
     <string name="welcome_message">Радваме се да ви помогнем да направите пазаруването си по-лесно и по-организирано. За да започнете, изберете една от следните опции:</string>
     <string name="welcome_add_own_product"><h3>Добавете свои собствени продукти</h3> Започнете да изграждате персонализиран списък за пазаруване от нулата, като добавите магазини, пътеки и продукти</string>
-    <string name="welcome_load_sample_items"><h3>Зареждане на примерни елементи</h3> Изпробвайте предварително попълнен списък, за да добиете представа как работи приложението</string>
-    <string name="welcome_import_db"><h3>Внасяне на съществуваща база данни</h3> Внесете списък с покупки от по-ранно архивиране, като го внесете от страницата „Настройки“</string>
+    <string name="welcome_load_sample_items">&lt;h3&gt;Зареждане на примерни артикули&lt;/h3&gt; Изпробвайте предварително попълнен списък, за да добиете представа как работи приложението</string>
+    <string name="welcome_import_db">&lt;h3&gt;Възстановяване от съществуващ архив&lt;/h3&gt; Възстановете списък за пазаруване от предишен архив чрез страницата „Настройки“</string>
     <string name="welcome_documentation"><h3> Преглед на документацията</h3> Прегледайте документацията на Aisleron онлайн, за да научите повече за функциите на приложението</string>
     <string name="welcome_title">Добре дошли в Aisleron</string>
     <string name="empty_list_title">Този списък е празен в момента</string>
@@ -121,9 +121,9 @@
     <string name="loyalty_card_provider_missing_message"><b><i>%1$s</i></b> е задължителен за показване на карти за лоялност. Искате ли да отворите уебсайта им, за да научите повече за него?</string>
     <string name="invalid_loyalty_card_exception">ГРЕШКА: Невалиден идентификационен номер на картата за лоялност</string>
     <string name="tracking_mode">Режим на проследяване</string>
-    <string name="tracking_checkbox">Квадратче за отметка</string>
+    <string name="tracking_checkbox">Поле за отметка</string>
     <string name="tracking_quantity">Количество</string>
-    <string name="tracking_checkbox_quantity">Квадратче за отметка и количество</string>
+    <string name="tracking_checkbox_quantity">Поле за отметка и количество</string>
     <string name="tracking_none">Няма (само плъзгане)</string>
     <string name="tracking_default">По подразбиране</string>
     <string name="aisle">Пътека</string>
@@ -134,7 +134,7 @@
     <string name="shop_name">Име на магазина</string>
     <string name="add_location">Добавяне на магазин</string>
     <string name="edit_product">Редактиране на продукт</string>
-    <string name="pin_shop">Закачи магазина към чекмеджето</string>
+    <string name="pin_shop">Закачане на магазина към навигационното меню</string>
     <string name="show_unmapped_products">Показване на продукти в секцията „Без пътека“</string>
     <string name="add_aisle">Добавяне на пътека</string>
     <string name="new_aisle">Нова пътека</string>
@@ -147,10 +147,10 @@
     <string name="delete_confirmation">Изтриване %1$s?</string>
     <string name="edit_aisle">Редактиране на пътека</string>
     <string name="edit_location">Редактиране на магазин</string>
-    <string name="main_fab">Главен FAB</string>
-    <string name="add_shop_fab">Добавяне на магазин FAB</string>
-    <string name="add_aisle_fab">Добавяне на пътека FAB</string>
-    <string name="add_product_fab">Добавяне на продукт FAB</string>
+    <string name="main_fab">Основен плаващ бутон</string>
+    <string name="add_shop_fab">Плаващ бутон за добавяне на магазин</string>
+    <string name="add_aisle_fab">Плаващ бутон за добавяне на пътека</string>
+    <string name="add_product_fab">Плаващ бутон за добавяне на продукт</string>
     <string name="title_activity_about">Относно Aisleron</string>
     <string name="shopping_list_options_header">Опции за списък за пазаруване</string>
     <string name="hide_status_change_snack_bar">Скриване на съобщение за промяна на статуса</string>
@@ -160,7 +160,7 @@
     <string name="in_stock_at_home">На склад у дома?</string>
     <string name="shop_logo">Лого на магазин</string>
     <string name="aisle_expand">Разширяване на пътеката</string>
-    <string name="show_empty_aisles">Покажи празни пътеки</string>
+    <string name="show_empty_aisles">Показване на празните пътеки</string>
     <string name="mnu_edit_location">Редактиране на магазин</string>
     <string name="mnu_sort_list_by_name">Сортиране по име</string>
     <string name="sort_confirm_title">Потвърждаване на сортирането</string>
@@ -181,7 +181,7 @@
     <string name="product_tab_barcodes">Баркодове</string>
     <string name="product_tab_inventory">Инвентар</string>
     <string name="notes_hint">Въведете бележки тук…</string>
-    <string name="show_note">Покажи бележката</string>
+    <string name="show_note">Показване на бележката</string>
     <string name="note_dialog_title">Бележка за %1$s</string>
     <string name="loading">Зареждане…</string>
     <string name="dismiss">Отхвърляне</string>
@@ -196,7 +196,7 @@
     <string name="save_changes_title">Запазване на промените?</string>
     <string name="save_changes_message">Имате незапазени промени. Искате ли да ги запазите, преди да излезете?</string>
     <string name="keep_editing">Продължете да редактирате</string>
-    <string name="note_hint">Подсказка за бележка</string>
+    <string name="note_hint">Подсказка за бележките</string>
     <string name="note_hint_button">Бутон</string>
     <string name="note_hint_summary">Резюме</string>
     <string name="note_hint_indicator">Индикатор (*)</string>
@@ -204,11 +204,11 @@
     <string name="about_contribute_header">Сътрудничество</string>
     <string name="about_contribute_translate_title">Превод</string>
     <string name="about_contribute_translate_summary">Помогнете да направим Aisleron достъпен на повече езици</string>
-    <string name="about_contribute_financial_title">Финансов Принос</string>
+    <string name="about_contribute_financial_title">Финансов принос</string>
     <string name="about_contribute_financial_summary">Подкрепете Aisleron с финансов принос</string>
     <string name="show_location_list">Покажи %1$s</string>
     <string name="search">Търсене</string>
-    <string name="search_fab">Търсене (FAB)</string>
+    <string name="search_fab">Плаващ бутон за търсене</string>
     <string name="back">Обратно</string>
     <string name="account">Акаунт</string>
     <string name="account_sync">Акаунт и синхронизация</string>
